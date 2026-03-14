@@ -1,0 +1,17 @@
+services:
+  caldera:
+    image: ghcr.io/mitre/caldera
+    restart: no
+    ports:
+      - "8022:8022"
+      - "8888:8888"
+      - "8853:8853"
+      - "7010:7010"
+      - "7011:7011"
+      - "7012:7012"
+    volumes:
+      - ./config/local.yml:/usr/src/app/conf/local.yml
+      - ./ssh_keys:/ssh_keys
+  target:
+    build:
+      context: .
